@@ -3,7 +3,7 @@
 export const profile = {
   name: 'Manaye Workie',
   handle: 'manaye',
-  role: 'Information System Security Student · Cybersecurity',
+  role: 'Security student · SOC · vulnerability management · network security',
   location: 'Dubai, UAE',
   email: 'manayeworkie611@gmail.com',
   linkedin: 'https://www.linkedin.com/in/mana611',
@@ -40,13 +40,10 @@ export const experience: Experience[] = [
     start: '2026-06',
     tag: 'internship',
     points: [
-      'Built an automated Linux system-hardening audit tool (Bash + Python) covering ~70 checks based on CIS and DISA STIG guidance.',
-      'Automated SSH log analysis to detect brute-force attempts, username enumeration and successful logins after repeated failures, using Bash extraction and a Python detection pipeline over time-windowed data.',
-      'Performed web application security assessments (Nmap, OWASP ZAP, Nikto, cURL), identifying misconfigured CSP/cookie headers and validating SQL injection and XSS mitigations.',
-      'Developed Python automation chaining Nmap discovery with OWASP ZAP scanning, with either tool runnable on its own to avoid redundant scans.',
-      'Generated SBOMs with Trivy and Syft and fed them into Dependency-Track to track and prioritise critical/high-severity CVEs.',
-      'Deployed Wazuh SIEM/XDR in Docker with Linux and Windows agents, integrated with an agentic SOC platform for case management and AI-assisted triage.',
-      'Delivered a formal black-box web application security assessment report, which my supervisor praised.',
+      'Built an automated **Linux hardening audit tool** (Bash + Python) covering ~70 checks based on **CIS and DISA STIG** guidance.',
+      'Automated **SSH log analysis** to detect brute-force attempts, username enumeration and successful logins after repeated failures, using a Python detection pipeline over time-windowed data.',
+      'Ran **black-box web application assessments** (Nmap, OWASP ZAP, Nikto, cURL), found misconfigured CSP and cookie headers, validated SQL injection and XSS mitigations, and delivered a **formal assessment report**.',
+      'Deployed **Wazuh SIEM/XDR** in Docker with Linux and Windows agents, integrated with an agentic SOC platform for case management and AI-assisted triage. Also automated Nmap → ZAP scanning and SBOM-based CVE tracking (see the tools below).',
     ],
   },
   {
@@ -116,7 +113,7 @@ export const projects: Project[] = [
     id: 'ai-forensics',
     title: 'AI-Powered Digital Investigation Platform',
     kicker: 'Unified forensic analysis with evidence-cited AI',
-    context: 'ITSS 459 Digital Forensics · final project · 2026',
+    context: 'ITSS 459 Digital Forensics · solo final project · 2026',
     repo: 'Private repository',
     summary:
       'A web platform where an investigator creates a case, imports evidence with SHA-256 verification and chain of custody, and runs open-source forensic engines automatically. All output is normalised into one artifact database, and an AI assistant searches, correlates and summarises it. Every AI claim must cite the artifacts it rests on.',
@@ -189,6 +186,8 @@ export type Cert = {
   verify?: string
   note?: string
   featured?: boolean
+  /** true for coursework outside security and networking; shown behind a toggle */
+  other?: boolean
 }
 
 const coursera = (code: string) => `https://coursera.org/verify/${code}`
@@ -199,12 +198,12 @@ export const certs: Cert[] = [
   { title: 'The Bits and Bytes of Computer Networking', issuer: 'Google · Coursera', date: 'Jun 2025', image: '/certs/the-bits-and-bytes.webp', verify: coursera('MX4REJA01G7K') },
   { title: 'Introduction to Networking and Storage', issuer: 'IBM · Coursera', date: 'Jun 2025', image: '/certs/introduction-to-networking-and-storage.webp', verify: coursera('JAS2ILJ1EW10') },
   { title: 'Introduction to Cloud Computing', issuer: 'IBM · Coursera', date: 'Sep 2025', image: '/certs/introduction-to-cloud-computing.webp', verify: coursera('5JGUR9NDZTBN') },
-  { title: 'Python for Data Science, AI & Development', issuer: 'IBM · Coursera', date: 'Apr 2025', image: '/certs/python-for-data-science.webp', verify: coursera('APVNW9NCRS25') },
-  { title: 'Introduction to Databases', issuer: 'Meta · Coursera', date: 'Apr 2025', image: '/certs/introduction-to-database.webp', verify: coursera('ZZ2IVIXJ47T6') },
-  { title: 'Introduction to Android Mobile App Development', issuer: 'Meta · Coursera', date: 'Apr 2025', image: '/certs/introduction-to-android-app-development.webp', verify: coursera('4DIBALPZ5CZ5') },
-  { title: 'React Basics', issuer: 'Meta · Coursera', date: 'Oct 2024', image: '/certs/react-basics.webp', verify: coursera('7N6CNSUBAX7Q') },
-  { title: 'HTML and CSS in Depth', issuer: 'Meta · Coursera', date: 'Aug 2024', image: '/certs/html-and-css-in-depth.webp', verify: coursera('1WSQTO1KCJCV') },
-  { title: 'Version Control', issuer: 'Meta · Coursera', date: 'Aug 2024', image: '/certs/version-control.webp', verify: coursera('KUPLFREH4EA9') },
+  { title: 'Python for Data Science, AI & Development', issuer: 'IBM · Coursera', date: 'Apr 2025', image: '/certs/python-for-data-science.webp', verify: coursera('APVNW9NCRS25'), other: true },
+  { title: 'Introduction to Databases', issuer: 'Meta · Coursera', date: 'Apr 2025', image: '/certs/introduction-to-database.webp', verify: coursera('ZZ2IVIXJ47T6'), other: true },
+  { title: 'Introduction to Android Mobile App Development', issuer: 'Meta · Coursera', date: 'Apr 2025', image: '/certs/introduction-to-android-app-development.webp', verify: coursera('4DIBALPZ5CZ5'), other: true },
+  { title: 'React Basics', issuer: 'Meta · Coursera', date: 'Oct 2024', image: '/certs/react-basics.webp', verify: coursera('7N6CNSUBAX7Q'), other: true },
+  { title: 'HTML and CSS in Depth', issuer: 'Meta · Coursera', date: 'Aug 2024', image: '/certs/html-and-css-in-depth.webp', verify: coursera('1WSQTO1KCJCV'), other: true },
+  { title: 'Version Control', issuer: 'Meta · Coursera', date: 'Aug 2024', image: '/certs/version-control.webp', verify: coursera('KUPLFREH4EA9'), other: true },
 ]
 
 export const recognition: Cert[] = [
@@ -216,7 +215,7 @@ export const recognition: Cert[] = [
 export const learning = [
   { title: 'TryHackMe — Cyber Security 101', status: 'Completed', progress: 100 },
   { title: 'TryHackMe — SOC Level 1 pathway', status: 'In progress', progress: 40 },
-  { title: 'Google Cybersecurity', status: 'Coursera', progress: 100 },
+  { title: 'Google Cybersecurity (Coursera)', status: 'Completed', progress: 100 },
 ]
 
 export const education = {

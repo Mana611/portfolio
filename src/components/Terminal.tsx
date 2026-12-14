@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
+import { prefersReducedMotion } from '../hooks'
 import { certs, education, experience, learning, profile, projects, skills } from '../data'
 
 type Line = { id: number; kind: 'in' | 'out'; body: ReactNode }
@@ -137,6 +138,38 @@ export function Terminal({ toggleTheme }: { toggleTheme: () => void }) {
   const nextId = useRef(1)
   const screen = useRef<HTMLDivElement>(null)
   const input = useRef<HTMLInputElement>(null)
+  const root = useRef<HTMLDivElement>(null)
+  const touched = useRef(false)
+  const submitRef = useRef<(cmd: string) => void>(() => {})
+
+  // The first time the terminal scrolls into view, type and run `whoami` so visitors see it working.
+  // Stops as soon as the visitor interacts with it.
+  useEffect(() => {
+    const el = root.current
+    if (!el || !('IntersectionObserver' in window)) return
+    const timers: number[] = []
+    const demo = 'whoami'
+    const io = new IntersectionObserver(
+      ([e]) => {
+        if (!e.isIntersecting) return
+        io.disconnect()
+        if (prefersReducedMotion()) {
+          if (!touched.current) submitRef.current(demo)
+          return
+        }
+        for (let i = 1; i <= demo.length; i++) {
+          timers.push(window.setTimeout(() => !touched.current && setValue(demo.slice(0, i)), 500 + i * 110))
+        }
+        timers.push(window.setTimeout(() => !touched.current && submitRef.current(demo), 500 + demo.length * 110 + 350))
+      },
+      { threshold: 0.5 },
+    )
+    io.observe(el)
+    return () => {
+      io.disconnect()
+      timers.forEach((t) => window.clearTimeout(t))
+    }
+  }, [])
 
   useEffect(() => {
     screen.current?.scrollTo({ top: screen.current.scrollHeight })
@@ -155,9 +188,18 @@ export function Terminal({ toggleTheme }: { toggleTheme: () => void }) {
     setHIdx(-1)
     setValue('')
   }
+  useEffect(() => {
+    submitRef.current = submit
+  })
 
   return (
-    <div className="term" onClick={() => input.current?.focus()}>
+    <div
+      className="term"
+      ref={root}
+      onPointerDown={() => { touched.current = true }}
+      onKeyDown={() => { touched.current = true }}
+      onClick={() => input.current?.focus()}
+    >
       <div className="term-bar">
         <span className="dot r" />
         <span className="dot y" />

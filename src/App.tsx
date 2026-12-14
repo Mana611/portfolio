@@ -10,6 +10,10 @@ import {
   Close, Download, External, GitHub, LinkedIn, Lock, Mail, Menu, Moon, Pin, Sun,
 } from './components/Icons'
 
+/** Renders **bold** spans inside a plain-text bullet. */
+const rich = (text: string) =>
+  text.split(/\*\*(.+?)\*\*/g).map((part, i) => (i % 2 ? <strong key={i}>{part}</strong> : part))
+
 const NAV = [
   ['about', 'about'],
   ['experience', 'experience'],
@@ -134,7 +138,7 @@ function Hero() {
           <span className="corner tl" /><span className="corner tr" /><span className="corner bl" /><span className="corner br" />
         </div>
         <dl className="badge-meta mono">
-          <div><dt>clearance</dt><dd>student · B.Sc. IS Security</dd></div>
+          <div><dt>level</dt><dd>student · B.Sc. IS Security</dd></div>
           <div><dt>location</dt><dd>{profile.location}</dd></div>
           <div><dt>focus</dt><dd>{profile.focus.slice(0, 2).join(' · ')}</dd></div>
           <div><dt>status</dt><dd className="accent">seeking internship</dd></div>
@@ -206,7 +210,7 @@ function Experience() {
             <div className="card tl-card">
               <h3>{e.role} <span className="at">@ {e.org}</span></h3>
               <ul className="ticks">
-                {e.points.map((p) => <li key={p}>{p}</li>)}
+                {e.points.map((p) => <li key={p}>{rich(p)}</li>)}
               </ul>
             </div>
           </li>
@@ -310,6 +314,9 @@ function CertCard({ c, onOpen }: { c: Cert; onOpen: (c: Cert) => void }) {
 
 function Certifications() {
   const [open, setOpen] = useState<Cert | null>(null)
+  const [showOther, setShowOther] = useState(false)
+  const core = certs.filter((c) => !c.other)
+  const other = certs.filter((c) => c.other)
   useEffect(() => {
     if (!open) return
     const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setOpen(null)
@@ -336,9 +343,28 @@ function Certifications() {
           </div>
         ))}
       </div>
-      <div className="certs">
-        {certs.map((c) => <CertCard key={c.title} c={c} onOpen={setOpen} />)}
+      <div className="certs certs-core">
+        {core.map((c) => <CertCard key={c.title} c={c} onOpen={setOpen} />)}
       </div>
+      {other.length > 0 && (
+        <>
+          <button
+            type="button"
+            className="more-btn mono"
+            onClick={() => setShowOther((v) => !v)}
+            aria-expanded={showOther}
+            aria-controls="other-certs"
+          >
+            <span className="accent">{showOther ? '−' : '+'}</span> {showOther ? 'hide' : 'show'} other coursework ({other.length})
+            <span className="dim"> · python, databases, web & mobile development</span>
+          </button>
+          {showOther && (
+            <div className="certs certs-other" id="other-certs">
+              {other.map((c) => <CertCard key={c.title} c={c} onOpen={setOpen} />)}
+            </div>
+          )}
+        </>
+      )}
       <h3 className="sub mono"><span className="accent">#</span> recognition</h3>
       <div className="certs certs-3">
         {recognition.map((c) => <CertCard key={c.title} c={c} onOpen={setOpen} />)}
